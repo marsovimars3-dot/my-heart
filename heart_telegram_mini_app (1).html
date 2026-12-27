@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16000b">
+  <title>Для тебя ❤️</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; }
+    body {
+      min-height: 100svh; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      color: #fff; font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at center, #5b0826 0%, #260011 42%, #090006 100%);
+    }
+    .glow {
+      position: absolute; width: 75vw; height: 75vw; max-width: 430px; max-height: 430px;
+      border-radius: 50%; background: #ff1744; filter: blur(85px); opacity: .20;
+      animation: glow 2.4s ease-in-out infinite alternate;
+    }
+    .heart {
+      position: relative; z-index: 1; font-size: clamp(125px, 42vw, 230px);
+      line-height: 1; filter: drop-shadow(0 0 18px #ff1744) drop-shadow(0 0 42px #ff1744);
+      animation: beat 1.15s ease-in-out infinite; user-select: none;
+    }
+    h1 { position: relative; z-index: 1; margin: 34px 18px 8px; font-size: clamp(25px, 7vw, 36px); }
+    p { position: relative; z-index: 1; margin: 0 24px; color: #ffc0d0; font-size: 17px; }
+    .spark {
+      position: absolute; bottom: -30px; color: #ff7897; pointer-events: none;
+      text-shadow: 0 0 12px #ff1744; animation: floatUp linear forwards;
+    }
+    @keyframes beat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.13); } 28% { transform: scale(1); } 42% { transform: scale(1.18); } 70% { transform: scale(1); } }
+    @keyframes glow { from { transform: scale(.85); opacity: .13; } to { transform: scale(1.15); opacity: .28; } }
+    @keyframes floatUp { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="heart" aria-label="Сердце">❤️</div>
+  <h1>Это сердечко для тебя</h1>
+  <p>Ты делаешь мой мир прекраснее ❤️</p>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    function sparkle() {
+      const el = document.createElement('span');
+      el.className = 'spark';
+      el.textContent = Math.random() > .35 ? '♥' : '✦';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 23) + 'px';
+      el.style.animationDuration = (3.5 + Math.random() * 3.5) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7500);
+    }
+    setInterval(sparkle, 230);
+  </script>
+</body>
+</html>
